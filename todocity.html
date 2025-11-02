@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>City To-Do Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    input { padding: 8px; width: 60%; border-radius: 8px; border: 1px solid #ccc; }
+    button { padding: 8px 16px; border-radius: 8px; border: none; background: #4CAF50; color: white; cursor: pointer; }
+    iframe { width: 100%; height: 600px; border: none; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Find Things to Do in Any City 🌎</h2>
+  <input id="cityInput" type="text" placeholder="Enter city name">
+  <button onclick="searchCity()">Search</button>
+  <iframe id="resultsFrame"></iframe>
+
+  <script>
+    function searchCity() {
+      const city = document.getElementById('cityInput').value.trim();
+      if (!city) return alert("Please enter a city name!");
+      const query = 'things to do in ' + encodeURIComponent(city);
+      document.getElementById('resultsFrame').src = 'https://www.google.com/search?q=' + query;
+    }
+  </script>
+</body>
+</html>
